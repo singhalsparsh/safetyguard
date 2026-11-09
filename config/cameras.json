@@ -1,0 +1,31 @@
+[
+  {
+    "camera_id": "CAM-01",
+    "name": "Foundry Bay — Primary Furnace",
+    "zone_name": "Foundry Bay",
+    "resolution": "1280x720",
+    "fps": 24,
+    "status": "ONLINE",
+    "required_ppe": ["helmet", "vest"],
+    "clips": [
+      { "id": "ppe_violation_demo", "label": "PPE Violation Demo (No Helmet)", "src": "/data/samples/ppe_violation_demo.mp4" },
+      { "id": "fire_smoke_demo", "label": "Hazard Demo (Fire & Smoke)", "src": "/data/samples/fire_smoke_demo.mp4" },
+      { "id": "low_light_demo", "label": "Low-Light Foundry Bay Demo", "src": "/data/samples/low_light_demo.mp4" },
+      { "id": "webcam", "label": "Live Webcam", "src": "webcam" }
+    ]
+  },
+  {
+    "camera_id": "CAM-02",
+    "name": "Packaging Line A — Conveyor Feed",
+    "zone_name": "Packaging",
+    "resolution": "1280x720",
+    "fps": 24,
+    "status": "ONLINE",
+    "required_ppe": ["helmet", "vest", "goggles"],
+    "clips": [
+      { "id": "ppe_compliance_demo", "label": "Compliant Packaging Feed", "src": "/data/samples/ppe_violation_demo.mp4" },
+      { "id": "webcam", "label": "Live Webcam", "src": "webcam" }
+    ]
+  }
+]
+

@@ -1,0 +1,12 @@
+# SafeSight YOLOv8 Fire & Smoke Hazard Dataset Specification
+# Class order strictly matches web/js/detect.js and web/models/fire.classes.json
+# Note: 'other' class is reserved for hard negatives (welding sparks, orange machinery, sunset, high-vis vests)
+path: training/data
+train: images/train
+val: images/val
+
+nc: 3
+names:
+  0: smoke
+  1: fire
+  2: other

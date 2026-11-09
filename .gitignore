@@ -1,0 +1,12 @@
+# SafeSight Git Ignore
+bridge/session/
+training/runs/
+__pycache__/
+*.pyc
+.env
+*.db
+*.sqlite3
+node_modules/
+.DS_Store
+Thumbs.db
+

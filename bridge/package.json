@@ -1,0 +1,17 @@
+{
+  "name": "safesight-whatsapp-bridge",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "SafeSight local WhatsApp bridge using whatsapp-web.js",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "qrcode": "^1.5.3",
+    "qrcode-terminal": "^0.12.0",
+    "whatsapp-web.js": "^1.26.0"
+  }
+}
+

@@ -1,0 +1,633 @@
+[2026-11-01T12:24:24.640316] [MOCK DISPATCH to 919876543210]
+✅ [SafeSight v2] Bridge connectivity verified at 2026-11-01 12:24:24
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:25:27.100035] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 12:25:27
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:25:27.112288] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:25:27.225236] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 12:25:27
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:25:27.233175] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:25:27.279932] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 12:25:27
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:25:27.324380] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 12:25:27
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:27:50.483957] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 12:27:50
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:27:50.485709] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:27:50.513345] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 12:27:50
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:27:50.516037] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:27:50.531077] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 12:27:50
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:27:50.546779] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 12:27:50
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:34:38.324863] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Resilience Worker (W-TEST-RESILIENCE)
+*Missing:* HELMET, VEST
+*Confidence:* 95.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 12:34:38
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:38:17.554409] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 12:38:17
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:38:17.556799] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:38:17.597763] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 12:38:17
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:38:17.604282] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:38:17.631298] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 12:38:17
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:38:17.655675] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 12:38:17
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T12:55:45.246115] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 95.1%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 12:55:45
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T12:55:45.248642] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T13:25:59.890803] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-02 (Packaging)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET, VEST
+*Confidence:* 93.4%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 13:25:59
+
+_Action required: Supervisor verification in Packaging._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T13:25:59.892575] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-02* (Packaging) without required PPE: *HELMET, VEST*.
+
+Please equip your *helmet, vest* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T13:34:53.193162] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 13:34:53
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:34:53.195141] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:34:53.227869] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 13:34:53
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:34:53.232134] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:34:53.249667] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 13:34:53
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:34:53.270590] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 13:34:53
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:39:24.783903] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 13:39:24
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:39:24.783903] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:39:24.814545] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 13:39:24
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:39:24.816546] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:39:24.819638] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 13:39:24
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:39:24.846385] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 13:39:24
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T13:40:48.487532] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 93.1%
+*Occurrence:* #3 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 13:40:48
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T13:40:48.490038] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T13:55:22.406018] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 52.7%
+*Occurrence:* #4 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 13:55:22
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T13:55:22.408018] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T15:41:24.636378] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #5 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 15:41:24
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T15:41:24.640517] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T15:51:25.443374] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 93.0%
+*Occurrence:* #6 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 15:51:25
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T15:51:25.448620] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T15:54:35.640900] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 15:54:35
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T15:54:35.645915] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T15:54:35.685707] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 15:54:35
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T15:54:35.690265] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T15:54:35.712690] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 15:54:35
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T15:54:35.736919] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 15:54:35
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:30.036462] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 94.0%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 16:06:30
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:30.036462] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:30.083689] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Ravi Kumar (W-04)
+*Missing:* HELMET
+*Confidence:* 96.0%
+*Occurrence:* #2 (STILL NOT WEARING after 10m)
+*Time:* 2026-11-01 16:06:30
+
+_Action required: Supervisor verification in Foundry Bay._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:30.089931] [MOCK DISPATCH to 919876543210]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Ravi Kumar*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET*.
+
+Please equip your *helmet* immediately before continuing work in this zone.
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:30.111114] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 95.0%)
+*Alert Cycle:* #1 (90s repeat until ACK)
+*Time:* 2026-11-01 16:06:30
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:30.138369] [MOCK DISPATCH to 919876543210]
+🔥 *[CRITICAL HAZARD] FIRE DETECTED*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Hazard:* FIRE (conf 97.0%)
+*Alert Cycle:* #2 (90s repeat until ACK)
+*Time:* 2026-11-01 16:06:30
+
+_Acknowledge on SafeSight Console to silence repeat dispatches._
+[NO IMAGE]
+----------------------------------------
+[2026-11-01T16:06:57.699616] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Priya Sharma (W-02)
+*Missing:* HELMET, VEST
+*Confidence:* 78.7%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 16:06:57
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T16:06:57.703705] [MOCK DISPATCH to 919876543211]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Priya Sharma*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET, VEST*.
+
+Please equip your *helmet, vest* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T17:04:19.879700] [MOCK DISPATCH to 919876543210]
+🚨 *[DEPT DISPATCH] PPE VIOLATION*
+━━━━━━━━━━━━━━━━━━━━
+*Camera:* CAM-01 (Foundry Bay)
+*Worker:* Priya Sharma (W-02)
+*Missing:* HELMET, VEST
+*Confidence:* 81.2%
+*Occurrence:* #1 (Initial detection)
+*Time:* 2026-11-01 17:04:19
+
+_Action required: Supervisor verification in Foundry Bay._
+[WITH IMAGE]
+----------------------------------------
+[2026-11-01T17:04:19.881685] [MOCK DISPATCH to 919876543211]
+⚠️ *[WORKER NOTICE] Safety Reminder*
+━━━━━━━━━━━━━━━━━━━━
+Hi *Priya Sharma*, you were detected on *CAM-01* (Foundry Bay) without required PPE: *HELMET, VEST*.
+
+Please equip your *helmet, vest* immediately before continuing work in this zone.
+[WITH IMAGE]
+----------------------------------------

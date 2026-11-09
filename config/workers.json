@@ -1,0 +1,33 @@
+[
+  {
+    "worker_id": "W-04",
+    "name": "Ravi Kumar",
+    "phone": "919876543210",
+    "zone": "Foundry Bay",
+    "role": "Melt Technician",
+    "expected_torso_color": "orange",
+    "color_rgb": [235, 115, 30],
+    "notes": "Primary demo target for PPE violation"
+  },
+  {
+    "worker_id": "W-02",
+    "name": "Priya Sharma",
+    "phone": "919876543211",
+    "zone": "Packaging Line A",
+    "role": "Line Supervisor",
+    "expected_torso_color": "yellow",
+    "color_rgb": [220, 200, 30],
+    "notes": "Compliant worker"
+  },
+  {
+    "worker_id": "W-09",
+    "name": "Arun Patel",
+    "phone": "919876543212",
+    "zone": "Foundry Bay",
+    "role": "Casting Operator",
+    "expected_torso_color": "blue",
+    "color_rgb": [40, 110, 220],
+    "notes": "Foundry safety cohort"
+  }
+]
+

@@ -1,0 +1,91 @@
+:root {
+  /* Surfaces — true grey, cool-leaning, never pure black */
+  --bg-canvas:    #0B0D0F;   /* video letterbox backdrop only */
+  --bg-base:      #111316;   /* app shell background */
+  --bg-surface:   #171A1E;   /* panels, cards, table body */
+  --bg-elevated:  #1E2227;   /* popovers, modals, table headers, hover rows */
+  --bg-input:     #232830;   /* form controls, selects */
+
+  /* Borders — the only separation device */
+  --border-subtle: #262B33;
+  --border-strong: #343A44;
+
+  /* Text — tuned for dark readability without halation */
+  --text-primary:   #E6E8EB;
+  --text-secondary: #9BA1AA;
+  --text-muted:     #636B76;
+
+  /* Single primary accent — calm tactical blue */
+  --accent:         #4F8CFF;
+  --accent-hover:   #6BA0FF;
+  --accent-dim:     #1C2A44;   /* selected row / active tab tint */
+
+  /* Status — semantic only (foreground + 12% alpha badge backgrounds) */
+  --status-ok:         #3FB950;
+  --status-ok-bg:      rgba(63, 185, 80, 0.12);
+  --status-warn:       #D29922;
+  --status-warn-bg:    rgba(210, 153, 34, 0.12);
+  --status-danger:     #F85149;
+  --status-danger-bg:  rgba(248, 81, 73, 0.14);
+  --status-offline:    #6E7681;
+  --status-offline-bg: rgba(110, 118, 129, 0.14);
+
+  /* Typography */
+  --font-ui:   ui-sans-serif, "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: ui-monospace, "JetBrains Mono", "SF Mono", Menlo, Consolas, monospace;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-md: 13px;
+  --fs-lg: 15px;
+  --fs-xl: 18px;
+  --fs-2xl: 24px;
+
+  /* Spacing — 4px scale */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 20px;
+  --sp-6: 24px;
+  --sp-8: 32px;
+
+  /* Radius — sharp technical precision. No 16px+ rounded cards. */
+  --r-sm: 2px;
+  --r-md: 4px;
+  --r-lg: 6px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg-base);
+  color: var(--text-primary);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Prevent horizontal jitter on live-updating counters & timers */
+.mono, code, pre, td[data-numeric="true"], .metric-value, .timer {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Dark scrollbars so OS default white scrollbars never break the theme */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-base);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: var(--r-sm);
+}
+

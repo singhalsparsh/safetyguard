@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SafeSight v2 — Industrial CCTV Safety & Hazard Control Room</title>
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/style.css">
+  <!-- ONNX Runtime Web for browser-side edge AI inference -->
+  <script src="https://cdn.jsdelivr.net/npm/onnxruntime-web@1.18.0/dist/ort.min.js"></script>
+</head>
+<body>
+  <div id="app">
+    <!-- Top Bar (48px) -->
+    <header class="top-bar">
+      <div class="top-bar-left">
+        <div class="brand-title">
+          <span>SAFESIGHT</span>
+          <span class="version-tag">v2.0</span>
+        </div>
+        <div id="env-badge" class="env-badge mock">MOCK</div>
+      </div>
+
+      <div class="top-bar-right">
+        <!-- Inference Telemetry Readout -->
+        <div class="telemetry-readout">
+          <span id="readout-engine">ORT WASM</span>
+          <span class="readout-divider">·</span>
+          <span id="readout-fps" class="mono">24 FPS</span>
+          <span class="readout-divider">·</span>
+          <span id="readout-latency" class="mono">38 ms</span>
+          <span class="readout-divider">·</span>
+          <span class="mono">68 MB</span>
+        </div>
+
+        <!-- Low-Light Enhancer Toggle -->
+        <button id="btn-lowlight-toggle" class="btn btn-secondary">
+          <span>Low-Light: <span id="lowlight-status">OFF</span></span>
+          <span id="luminance-val" class="mono" style="font-size: 10px; color: var(--text-muted);">(Y=52)</span>
+        </button>
+
+        <!-- WhatsApp Bridge Status Pill Button -->
+        <button id="bridge-pill" class="bridge-pill">
+          <span id="bridge-dot" class="status-dot warn"></span>
+          <span id="bridge-text">Bridge: Pair QR ▾</span>
+        </button>
+
+        <!-- Primary Action -->
+        <button id="btn-add-camera" class="btn btn-primary">+ Add Camera</button>
+      </div>
+
+      <!-- Anchored WhatsApp Bridge Popover Card -->
+      <div id="bridge-popover" class="bridge-popover">
+        <div class="popover-header">
+          <span class="popover-title">WhatsApp Dispatch Bridge</span>
+          <button id="popover-close" class="popover-close">✕</button>
+        </div>
+
+        <div id="qr-container">
+          <!-- White quiet-zone strictly enforced for phone camera scanners -->
+          <div class="qr-quiet-zone">
+            <img id="bridge-qr-img" class="qr-image" src="" alt="WhatsApp Pairing QR Code">
+          </div>
+          <div class="qr-caption">Scan with WhatsApp &rarr; Settings &rarr; Linked Devices</div>
+        </div>
+
+        <div id="bridge-ready-container" style="display: none; text-align: center; padding: 12px 0;">
+          <div style="color: var(--status-ok); font-weight: 600; margin-bottom: 4px;">✅ Bridge Linked & Ready</div>
+          <div id="bridge-phone-number" class="mono" style="font-size: var(--fs-sm); color: var(--text-secondary);">+91 98••••12</div>
+        </div>
+
+        <div style="margin-top: 8px;">
+          <button id="btn-bridge-test" class="btn btn-secondary" style="width: 100%;">Send Test Message</button>
+          <div id="test-send-feedback" class="mono" style="font-size: 11px; margin-top: 6px; text-align: center; color: var(--text-muted);"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- App Body -->
+    <div class="app-body">
+      <!-- Collapsible Left Navigation Rail (64px / 200px) -->
+      <aside id="left-rail" class="left-rail">
+        <nav class="rail-nav">
+          <a class="rail-item active" data-view="monitor">
+            <span class="rail-icon">⛶</span>
+            <span class="rail-label">Monitor</span>
+          </a>
+          <a class="rail-item" data-view="workers">
+            <span class="rail-icon">👤</span>
+            <span class="rail-label">Workers</span>
+          </a>
+          <a class="rail-item" data-view="alerts">
+            <span class="rail-icon">📋</span>
+            <span class="rail-label">Alerts</span>
+          </a>
+          <a class="rail-item" data-view="models">
+            <span class="rail-icon">⚡</span>
+            <span class="rail-label">Models</span>
+          </a>
+        </nav>
+        <div id="rail-toggle" class="rail-toggle">
+          <span class="rail-icon">⇄</span>
+          <span class="rail-label">Collapse</span>
+        </div>
+      </aside>
+
+      <!-- 12-Column Main Workspace -->
+      <main class="workspace-grid">
+        <!-- Left Column: 8 Columns -->
+        <section class="stage-column">
+          <!-- Primary Camera Viewport Panel -->
+          <div class="panel">
+            <div class="panel-header">
+              <div class="camera-tabs" id="camera-tabs">
+                <button class="cam-tab active" data-cam="CAM-01">CAM-01 · Foundry Bay</button>
+                <button class="cam-tab" data-cam="CAM-02">CAM-02 · Packaging</button>
+              </div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <select id="clip-select" class="stage-select">
+                  <option value="ppe_violation_demo">PPE Violation Demo (No Helmet)</option>
+                  <option value="fire_smoke_demo">Hazard Demo (Fire & Smoke)</option>
+                  <option value="low_light_demo">Low-Light Foundry Feed</option>
+                  <option value="webcam">Live Webcam</option>
+                </select>
+                <label class="btn btn-secondary" style="height: 24px; padding: 0 8px; font-size: 11px; cursor: pointer;">
+                  <span>Upload MP4</span>
+                  <input type="file" id="video-file-input" accept="video/mp4,video/webm" style="display: none;">
+                </label>
+                <button id="btn-play-pause" class="btn btn-ghost" style="height: 24px; padding: 0 6px; font-size: 11px;">⏸ Pause</button>
+                <select id="matrix-mode-select" class="stage-select">
+                  <option value="1x1">1×1 Focus</option>
+                  <option value="2x2">2×2 Matrix</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- 16:9 Video Stage with Synced Canvas Reticle Overlay -->
+            <div class="camera-stage" id="stage-viewport">
+              <video id="video-feed" playsinline muted autoplay loop></video>
+              <canvas id="reticle-canvas"></canvas>
+            </div>
+
+            <!-- Bottom Telemetry Strip (32px) -->
+            <div class="stage-telemetry-strip">
+              <div id="stage-feed-info">CAM-01 · ONLINE · 1280×720</div>
+              <div class="strip-toggles">
+                <label class="strip-checkbox">
+                  <input type="checkbox" id="chk-show-bands" checked>
+                  <span>[Show 3-Band Guides]</span>
+                </label>
+                <label class="strip-checkbox">
+                  <input type="checkbox" id="chk-raw-det">
+                  <span>[Raw Detections]</span>
+                </label>
+                <button id="btn-snapshot" class="btn btn-ghost" style="height: 24px; padding: 0 6px; font-size: 11px;">[Capture Snapshot]</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Alert & Dispatch Log Table Panel (8 Columns) -->
+          <div class="panel">
+            <div class="panel-header">
+              <div style="display: flex; align-items: center; gap: 12px;">
+                <span>ALERT &amp; DISPATCH LOG</span>
+                <span id="alert-count-badge" class="badge badge-warn">0 ALERTS</span>
+              </div>
+              <div style="display: flex; align-items: center; gap: 6px;">
+                <button class="btn btn-ghost filter-pill active" data-filter="ALL" style="height: 24px; font-size: 11px;">All</button>
+                <button class="btn btn-ghost filter-pill" data-filter="VIOLATIONS" style="height: 24px; font-size: 11px;">Violations</button>
+                <button class="btn btn-ghost filter-pill" data-filter="HAZARDS" style="height: 24px; font-size: 11px;">Hazards</button>
+                <button class="btn btn-ghost filter-pill" data-filter="FAILED" style="height: 24px; font-size: 11px;">Failed</button>
+              </div>
+            </div>
+
+            <div class="alert-table-container">
+              <table class="dense-table" id="alerts-table">
+                <thead>
+                  <tr>
+                    <th>TIME</th>
+                    <th>CAM</th>
+                    <th>WORKER / ID</th>
+                    <th>VIOLATION / HAZARD</th>
+                    <th style="text-align: right;">CONF</th>
+                    <th>COOLDOWN</th>
+                    <th>DISPATCH</th>
+                  </tr>
+                </thead>
+                <tbody id="alerts-tbody">
+                  <tr>
+                    <td colspan="7" class="empty-state">No safety violations or hazards recorded. Systems nominal.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right Column: 4 Columns -->
+        <section class="telemetry-column">
+          <!-- Card 1: Active Hazards & Escalation -->
+          <div class="panel telemetry-card hazard-card" id="hazard-card">
+            <div class="panel-header" style="background: transparent; padding: 0; border: none; height: auto;">
+              <span style="color: var(--text-primary);">ACTIVE HAZARDS &amp; ESCALATION</span>
+              <span id="hazard-badge" class="badge badge-ok">NOMINAL</span>
+            </div>
+
+            <div id="hazard-content">
+              <div class="empty-state" id="hazard-empty">
+                No active fire or smoke hazards. All zones nominal.
+              </div>
+
+              <div id="hazard-active" style="display: none; flex-direction: column; gap: 8px;">
+                <div style="display: flex; justify-content: space-between; align-items: center;">
+                  <span id="hazard-title" class="badge badge-danger" style="font-size: 12px;">CRITICAL FIRE DETECTED</span>
+                  <span id="hazard-conf" class="mono" style="font-size: 12px; font-weight: 600;">94.2%</span>
+                </div>
+                <div style="font-size: 12px; color: var(--text-secondary);">
+                  <span id="hazard-cam">CAM-01 (Foundry Bay)</span> · <span id="hazard-cycle">Cycle #1 (90s Repeat)</span>
+                </div>
+                <div class="progress-track">
+                  <div id="hazard-progress" class="progress-bar danger" style="width: 100%;"></div>
+                </div>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 4px;">
+                  <span id="hazard-timer" class="mono" style="font-size: 11px; color: var(--text-muted);">Next dispatch in: 90s</span>
+                  <button id="btn-ack-hazard" class="btn btn-danger" style="height: 26px;">Acknowledge &amp; Silence</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2: Cooldown Engine State (Live Proof for Judges) -->
+          <div class="panel telemetry-card">
+            <div class="panel-header" style="background: transparent; padding: 0; border: none; height: auto;">
+              <span style="color: var(--text-primary);">COOLDOWN ENGINE STATE</span>
+              <button id="btn-fast-forward" class="btn btn-secondary" style="height: 22px; font-size: 10px; padding: 0 6px;">
+                Fast-Forward (+10m DEMO SIM)
+              </button>
+            </div>
+            <div style="font-size: 11px; color: var(--text-muted); margin-bottom: 4px;">
+              Live per-worker (10m) &amp; per-camera (90s) suppression locks.
+            </div>
+
+            <div id="cooldown-list" style="display: flex; flex-direction: column; gap: 8px;">
+              <div class="cooldown-item">
+                <div class="cooldown-meta">
+                  <span>W-04 Ravi Kumar (Foundry Bay)</span>
+                  <span class="mono">Ready (No active lock)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3: Worker Identity Fusion & Roster -->
+          <div class="panel telemetry-card">
+            <div class="panel-header" style="background: transparent; padding: 0; border: none; height: auto;">
+              <span style="color: var(--text-primary);">IDENTITY FUSION &amp; ROSTER</span>
+              <button id="btn-enrol-worker" class="btn btn-secondary" style="height: 24px; font-size: 11px;">+ Enrol</button>
+            </div>
+
+            <!-- Active Track in Frame -->
+            <div style="background: var(--bg-base); padding: 8px; border-radius: var(--r-sm); border: 1px solid var(--border-subtle);">
+              <div style="font-size: 11px; color: var(--text-secondary); margin-bottom: 4px;">CURRENT FRAME TRACK:</div>
+              <div id="tracked-person-info" class="mono" style="font-size: 12px; color: var(--text-primary);">
+                Track #1 &rarr; Matched: W-04 Ravi · Orange Vest · 94% match
+              </div>
+            </div>
+
+            <!-- Enrolled Workers List -->
+            <div style="font-size: 11px; color: var(--text-secondary); margin-top: 4px;">ENROLLED PERSONNEL:</div>
+            <div id="enrolled-workers-list" style="display: flex; flex-direction: column; gap: 6px; max-height: 180px; overflow-y: auto;">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <!-- Modal: Enrol Worker -->
+    <div id="modal-enrol" class="modal-backdrop" style="display: none;">
+      <div class="modal-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <h3 style="margin: 0; font-size: var(--fs-md);">Enrol Safety Personnel</h3>
+          <button id="modal-enrol-close" class="popover-close">✕</button>
+        </div>
+        <form id="form-enrol" style="display: flex; flex-direction: column; gap: 12px;">
+          <div class="form-group">
+            <label class="form-label">Worker ID</label>
+            <input type="text" id="input-worker-id" class="form-input" placeholder="W-05" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Full Name</label>
+            <input type="text" id="input-worker-name" class="form-input" placeholder="Sunil Varma" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">WhatsApp Phone Number</label>
+            <input type="text" id="input-worker-phone" class="form-input" placeholder="919876543210" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Assigned Zone</label>
+            <input type="text" id="input-worker-zone" class="form-input" value="Foundry Bay">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Expected Torso / Vest Color</label>
+            <select id="input-worker-color" class="form-input" style="height: 32px;">
+              <option value="orange">Orange (RGB 235, 115, 30)</option>
+              <option value="yellow">Yellow (RGB 220, 200, 30)</option>
+              <option value="blue">Blue (RGB 40, 110, 220)</option>
+              <option value="green">Green (RGB 50, 180, 70)</option>
+            </select>
+          </div>
+          <div style="display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px;">
+            <button type="button" id="btn-cancel-enrol" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Enrolment</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Modal: Snapshot Preview -->
+    <div id="modal-snapshot" class="modal-backdrop" style="display: none;">
+      <div class="modal-content" style="width: 640px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--border-subtle); padding-bottom: 8px;">
+          <h3 id="snapshot-title" style="margin: 0; font-size: var(--fs-md);">Violation Snapshot Evidence</h3>
+          <button id="modal-snapshot-close" class="popover-close">✕</button>
+        </div>
+        <div style="width: 100%; aspect-ratio: 16/9; background: #000; display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 4px;">
+          <img id="snapshot-img-view" src="" alt="Snapshot Evidence" style="width: 100%; height: 100%; object-fit: contain;">
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main JavaScript Modules -->
+  <script type="module" src="/static/js/app.js?v=11"></script>
+</body>
+</html>
+

@@ -1,0 +1,14 @@
+# SafeSight YOLOv8 PPE Dataset Specification
+# Class order strictly matches web/js/detect.js and web/models/ppe.classes.json
+path: training/data
+train: images/train
+val: images/val
+
+nc: 6
+names:
+  0: person
+  1: helmet
+  2: vest
+  3: no-helmet
+  4: no-vest
+  5: goggles
