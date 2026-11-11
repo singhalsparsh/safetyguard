@@ -86,6 +86,11 @@ site those `/api/*` calls fail gracefully — the bridge shows offline, and aler
 history / dispatch features require running the backend. Detection demo works on
 the browser side. To run the full system locally, see the Quickstart above.
 
+> Backend Python dependencies live in `server/requirements.txt` (installed with
+> `pip install -r server/requirements.txt`). They are intentionally kept out of
+> the repository root so Netlify's auto-detection does not try to install the
+> backend during the static site build.
+
 ### Option A — Deploy via Git (recommended)
 1. Push this repository to GitHub (`origin` is already set).
 2. On [netlify.com](https://app.netlify.com) → **Add new site → Import from
