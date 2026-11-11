@@ -1,0 +1,14 @@
+# SafeSight v2 — Netlify configuration
+#
+# The web dashboard is a plain static site (HTML/CSS/JS, no build step), so we
+# publish the web/ folder verbatim. The frontend references absolute /static/
+# and /data/samples/ paths (normally served by FastAPI); web/_redirects rewrites
+# those to the deployed static files.
+#
+# NOTE: The Python FastAPI backend (server/) and Node.js WhatsApp bridge
+# (bridge/) run locally and are NOT part of this static deployment. See
+# README -> Deploy for how the full system connects.
+
+[build]
+  # Static site root: everything under web/ is deployed as-is.
+  publish = "web"

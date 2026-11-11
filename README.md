@@ -63,3 +63,42 @@ semantic status colours are `--status-ok`, `--status-warn`, and `--status-danger
 
 See [GUIDE.md](file:///c:/safetyguard/GUIDE.md) for the complete operator manual, live demo pitch script, and architecture walkthrough.
 
+---
+
+## Deploying the dashboard on Netlify
+
+The **web/** folder is a plain static site (HTML/CSS/JS) with **no build step**,
+so Netlify can host it as-is. The browser-side demo inference (ONNX Runtime Web
+on the PPE/Fire models) runs entirely in the browser, so the demo clips, live
+webcam, and the yellow/green overlays all work on the hosted site.
+
+### What is deployed
+- `web/` → served from the site root (`netlify.toml` → `publish = "web"`).
+- `web/_redirects` rewrites the app's absolute paths to the static files:
+  - `/static/*` → web assets (css/js/models)
+  - `/data/samples/*` → demo clips (`web/samples/`)
+- `web/samples/` contains the demo MP4s copied from `data/samples/`.
+
+### What is NOT deployed
+The Python FastAPI backend (`server/`) and the Node.js WhatsApp bridge
+(`bridge/`) need local hardware/camera access and run locally. On the hosted
+site those `/api/*` calls fail gracefully — the bridge shows offline, and alert
+history / dispatch features require running the backend. Detection demo works on
+the browser side. To run the full system locally, see the Quickstart above.
+
+### Option A — Deploy via Git (recommended)
+1. Push this repository to GitHub (`origin` is already set).
+2. On [netlify.com](https://app.netlify.com) → **Add new site → Import from
+   Git** → pick the repo.
+3. Netlify auto-detects `netlify.toml` (publish dir `web`). No build command is
+   needed. Deploy.
+
+### Option B — Deploy via drag-and-drop / CLI
+- Drag-and-drop the **`web/`** folder onto
+  https://app.netlify.com/drop (the `_redirects`/`_headers` files ride along).
+- Or with the CLI:
+  ```bash
+  npx netlify-cli deploy --dir web --prod
+  ```
+  (Run from the repo root so `netlify.toml` is picked up.)
+

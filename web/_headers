@@ -1,0 +1,9 @@
+# SafeSight v2 — Netlify custom headers
+
+# Browser-side ONNX models are immutable once deployed (cache aggressively).
+/static/models/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Demo video clips are immutable once deployed.
+/data/samples/*
+  Cache-Control: public, max-age=31536000, immutable

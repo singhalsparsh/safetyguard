@@ -1,0 +1,13 @@
+# SafeSight v2 — Netlify rewrites
+#
+# The app was built to be served by the FastAPI backend, which mounts the web
+# folder at /static and the demo clips at /data/samples. On Netlify static
+# hosting we rewrite those prefixes to the real files in the publish directory.
+# Netlify serves existing files first, so these only affect paths that do not
+# correspond to a real file in the publish directory.
+
+# Web assets: /static/js/app.js -> /js/app.js, etc.
+/static/*  /:splat  200
+
+# Demo video clips: /data/samples/ppe_violation_demo.mp4 -> /samples/...
+/data/samples/*  /samples/:splat  200
